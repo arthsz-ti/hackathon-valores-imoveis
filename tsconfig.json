@@ -1,0 +1,31 @@
+{
+	"ts-node": {
+		"require": ["tsconfig-paths/register"]
+	},
+	"compilerOptions": {
+		"strict": false,
+		"baseUrl": ".",
+		"paths": {
+			"@/*": ["./src/*"]
+		},
+
+		"target": "ES5",
+		"module": "CommonJS",
+		"esModuleInterop": true,
+
+		"allowSyntheticDefaultImports": true,
+		"strictNullChecks": false,
+
+		"noImplicitAny": false,
+
+		"outDir": "./dist",
+		"strictPropertyInitialization": false,
+
+		"emitDecoratorMetadata": true,
+		"experimentalDecorators": true,
+		"sourceMap": true
+	},
+	"include": ["./**/*.ts"],
+	"exclude": ["node_modules"],
+	// "files": ["./src/@types/express/index.d.ts"]
+}
