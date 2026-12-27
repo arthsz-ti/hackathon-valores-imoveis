@@ -1,11 +1,14 @@
 import type { Imovel } from "@/models/imovel";
-import { removeOutliers } from "@/utils/analyses-helper";
+import { hasPriceAndArea, removeOutliers } from "@/utils/analyses-helper";
 import { TypeAnalyses } from "./type-analyses";
 import { CategoryAnalyses } from "./categorie-analyses";
 
 export class GenerateImoveisAnalyses {
 	async execute(data: Imovel[]) {
-		const imoveisWithoutOutliers = removeOutliers(data, "price");
+		const imoveisWithoutOutliers = removeOutliers(
+			data.filter(hasPriceAndArea),
+			"price",
+		);
 
 		const typeAnalyses = new TypeAnalyses();
 		const categoryAnalyses = new CategoryAnalyses();

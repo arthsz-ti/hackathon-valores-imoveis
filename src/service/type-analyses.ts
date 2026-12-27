@@ -43,6 +43,7 @@ export class TypeAnalyses {
 			averagePerType[type] = {
 				avgPrice,
 				avgArea,
+				pricePerSqm: totalPrice / totalArea,
 				quantity,
 			};
 		}
@@ -52,6 +53,7 @@ export class TypeAnalyses {
 			average: {
 				avgPrice: geralData.totalPrice / geralData.quantity,
 				avgArea: geralData.totalArea / geralData.quantity,
+				pricePerSqm: geralData.totalPrice / geralData.totalArea,
 				quantity: geralData.quantity,
 			},
 		};

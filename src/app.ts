@@ -4,6 +4,8 @@ import { ImovelController } from "./controller/imovel";
 import { GetCodImob } from "./controller/get-cod-imob";
 import { GetLocation } from "./controller/get-location";
 import { GetMarketValue } from "./controller/get-market-value";
+import { envSettings } from "./config/env";
+import { requireApiKey } from "./middleware/api-key";
 
 export class Application {
 	private app: express.Application;
@@ -15,7 +17,7 @@ export class Application {
 	}
 
 	private setup() {
-		this.app.use(cors({ origin: "*" }));
+		this.app.use(cors({ origin: envSettings.corsOrigins }));
 		this.app.use(express.json());
 	}
 
@@ -23,6 +25,8 @@ export class Application {
 		this.app.get("/", (req, res) => {
 			res.send({ message: "Hello, world!" });
 		});
+
+		this.app.use(requireApiKey(envSettings.apiKey));
 
 		this.app.post("/search-imoveis", new ImovelController().handle);
 

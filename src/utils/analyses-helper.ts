@@ -1,8 +1,12 @@
 import type { Imovel } from "@/models/imovel";
 
 export const parseArea = (area: string): number => {
-	return Number.parseFloat(area.replace(" m²", "").trim());
+	return Number.parseFloat((area ?? "").replace(" m²", "").trim());
 };
+
+// Anúncio sem preço ou sem área não entra em nenhuma média
+export const hasPriceAndArea = (imovel: Imovel): boolean =>
+	imovel.price > 0 && parseArea(imovel.area) > 0;
 
 // Função para calcular o preço por metro quadrado
 export const calculatePricePerSqm = (imoveis: Imovel[]): number[] => {
