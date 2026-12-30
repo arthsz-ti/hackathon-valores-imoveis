@@ -23,11 +23,23 @@ cp .env.example .env   # preencha banco e chave do Google Maps
 npm run dev
 ```
 
-A API sobe na porta definida em `PORT` (padrão 8080).
+A API sobe na porta definida em `PORT` (padrão 8080). Os testes rodam com `npm test`.
+
+Com Docker, já com anúncios fictícios:
+
+```bash
+API_KEY=uma-chave docker compose up
+```
+
+### Acesso
+
+Com `API_KEY` definida, toda rota (menos `/`) exige a mesma chave no cabeçalho `X-API-Key`. Para um site chamar a API direto do navegador, inclua o endereço dele em `CORS_ORIGINS`.
+
+A rota `/search-imoveis` também devolve `pricePerSqm`, que serve para comparar o preço de um imóvel com a média da rua.
 
 ### Banco de dados
 
-A estrutura da tabela está em [`src/database/schema.sql`](src/database/schema.sql). Os dados de anúncios usados no hackathon não fazem parte deste repositório; carregue a tabela `imoveis` com seus próprios dados para testar.
+A estrutura da tabela está em [`src/database/schema.sql`](src/database/schema.sql). Os dados de anúncios usados no hackathon não fazem parte deste repositório; carregue a tabela `imoveis` com seus próprios dados ou use os fictícios de [`src/database/seed.sql`](src/database/seed.sql).
 
 ## Equipe e créditos
 

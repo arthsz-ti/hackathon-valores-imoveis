@@ -1,0 +1,25 @@
+# Sobe a API com um banco de anúncios fictícios: API_KEY=uma-chave docker compose up
+services:
+  banco:
+    image: mariadb:11
+    environment:
+      MARIADB_ROOT_PASSWORD: so-local
+      MARIADB_DATABASE: imoveis
+    volumes:
+      - ./src/database/schema.sql:/docker-entrypoint-initdb.d/1-schema.sql:ro
+      - ./src/database/seed.sql:/docker-entrypoint-initdb.d/2-seed.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 3s
+      retries: 20
+  api:
+    build: .
+    depends_on:
+      banco:
+        condition: service_healthy
+    environment:
+      DB_HOST: banco
+      DB_PASSWORD: so-local
+      DB_DATABASE: imoveis
+      API_KEY: ${API_KEY:?defina uma chave}
+    ports: ["127.0.0.1:8080:8080"]

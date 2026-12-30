@@ -10,6 +10,10 @@ database
 		const app = new Application();
 		const appInstance = app.appInstance;
 
+		if (!envSettings.apiKey) {
+			console.warn("API_KEY não definida: qualquer um que alcance a porta pode consultar");
+		}
+
 		const port = envSettings.port;
 
 		appInstance.listen(port, () => {

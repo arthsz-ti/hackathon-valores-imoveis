@@ -1,5 +1,6 @@
 import { GenerateImoveisAnalyses } from "@/service/get-alll-analyses";
 import { GetImoveisByStreet } from "@/service/get-imoveis";
+import { parseStreet } from "@/utils/validation";
 import type { NextFunction, Request, Response } from "express";
 
 export class ImovelController {
@@ -8,7 +9,12 @@ export class ImovelController {
 		response: Response,
 		_next: NextFunction,
 	) {
-		const { street } = request.body;
+		const street = parseStreet(request.body?.street);
+		if (!street) {
+			response.status(400).json({ error: "Informe a rua, com 4 a 120 letras" });
+			return;
+		}
+
 		const getImoveisByStreet = new GetImoveisByStreet();
 		const analyses = new GenerateImoveisAnalyses();
 
@@ -28,7 +34,8 @@ export class ImovelController {
 				analyses: analysesData,
 			});
 		} catch (err) {
-			response.status(400).json({ error: err.message });
+			console.error("Falha ao buscar imóveis", err);
+			response.status(500).json({ error: "Não foi possível buscar os imóveis" });
 		}
 	}
 }
